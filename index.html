@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power House Reloaded Gym | New Barrackpore</title>
+  <meta name="description" content="Power House Reloaded Gym demo website for New Barrackpore with stronger layout, pricing highlights, social proof, and mobile-first CTA flow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#080808;
+      --bg-2:#111111;
+      --panel:#121212;
+      --panel-2:#171717;
+      --line:rgba(255,255,255,.08);
+      --text:#f5f5f5;
+      --muted:#bdbdbd;
+      --white:#ffffff;
+      --red:#dd2b2b;
+      --red-2:#ff5338;
+      --red-soft:rgba(221,43,43,.12);
+      --green:#1bc47d;
+      --shadow:0 24px 60px rgba(0,0,0,.32);
+      --radius:26px;
+      --radius-sm:18px;
+      --max:1160px;
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(221,43,43,.18), transparent 24%),
+        radial-gradient(circle at 100% 0%, rgba(255,83,56,.12), transparent 20%),
+        linear-gradient(180deg, #050505 0%, #0a0a0a 46%, #101010 100%);
+      color:var(--text);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .container{width:min(var(--max), calc(100% - 24px));margin-inline:auto}
+    .section{padding:76px 0}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:var(--shadow)}
+
+    .topline{
+      position:sticky;top:0;z-index:60;
+      backdrop-filter:blur(16px);
+      background:rgba(10,10,10,.76);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .topline-inner{
+      min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{
+      width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--red),var(--red-2));
+      font-family:'Sora',sans-serif;font-weight:800;color:#fff;box-shadow:0 16px 28px rgba(221,43,43,.28)
+    }
+    .brand-copy{min-width:0}
+    .brand-copy strong{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-copy span{display:block;font-size:.76rem;color:#adadad;margin-top:3px}
+    .nav{display:flex;align-items:center;gap:8px}
+    .nav a{padding:10px 14px;border-radius:999px;color:#e7e7e7;font-size:.92rem;transition:.25s var(--ease)}
+    .nav a:hover{background:rgba(255,255,255,.06)}
+    .cta-row{display:flex;align-items:center;gap:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:50px;padding:0 18px;border-radius:999px;font-weight:800;transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;box-shadow:0 14px 28px rgba(221,43,43,.24)}
+    .btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
+
+    .hero{padding:42px 0 48px}
+    .hero-shell{
+      padding:18px;border-radius:34px;overflow:hidden;position:relative;
+      background:
+        linear-gradient(140deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),
+        radial-gradient(circle at 15% 20%, rgba(221,43,43,.18), transparent 24%),
+        radial-gradient(circle at 85% 10%, rgba(255,83,56,.12), transparent 22%),
+        #0e0e0e;
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow)
+    }
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch}
+    .hero-copy{padding:24px 8px 10px 8px;display:flex;flex-direction:column;justify-content:center}
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;width:max-content;color:#ffe5e5
+    }
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(27,196,125,.16)}
+    h1{
+      margin:18px 0 14px;font-family:'Sora',sans-serif;font-size:clamp(2.5rem,6vw,5.4rem);line-height:.92;letter-spacing:-.06em;
+      max-width:680px;
+    }
+    h1 .muted{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.74)}
+    .lead{max-width:560px;color:#d2d2d2;font-size:1rem;line-height:1.72;margin:0 0 24px}
+    .proof-strip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+    .proof-pill{
+      padding:11px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+      font-size:.9rem;font-weight:700;color:#f1f1f1
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{margin-top:14px;color:#a7a7a7;font-size:.86rem}
+
+    .hero-side{display:grid;gap:14px}
+    .offer-panel{
+      padding:22px;border-radius:28px;
+      background:linear-gradient(160deg, rgba(221,43,43,.18), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      min-height:290px;position:relative;overflow:hidden
+    }
+    .offer-panel::after{
+      content:"";position:absolute;right:-52px;bottom:-52px;width:190px;height:190px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.22), transparent 62%);
+    }
+    .offer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .offer-tag{padding:10px 12px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+    .offer-price{margin:16px 0 4px;font-family:'Sora',sans-serif;font-size:clamp(2.8rem,6vw,4.4rem);line-height:.9;letter-spacing:-.06em}
+    .offer-price small{font-size:1rem;color:#cfcfcf;font-family:'Inter',sans-serif;letter-spacing:0}
+    .offer-copy{color:#d6d6d6;max-width:360px;line-height:1.65}
+    .offer-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+    .mini-card{padding:14px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09)}
+    .mini-card strong{display:block;font-size:1.05rem;margin-bottom:4px}
+    .mini-card span{display:block;font-size:.78rem;color:#cfcfcf;line-height:1.45}
+
+    .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .quick-card{padding:18px;border-radius:24px}
+    .quick-card strong{display:block;font-size:1.02rem;margin-bottom:8px}
+    .quick-card p{margin:0;color:#c7c7c7;line-height:1.62;font-size:.93rem}
+
+    .section-head{max-width:720px;margin-bottom:22px}
+    .section-kicker{margin:0 0 10px;color:#ffb5b5;font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .section-head h2{margin:0;font-family:'Sora',sans-serif;font-size:clamp(2rem,4vw,3.8rem);line-height:.95;letter-spacing:-.05em}
+    .section-head p{margin:12px 0 0;color:#cbcbcb;line-height:1.72}
+
+    .reason-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .reason{padding:22px;border-radius:24px}
+    .reason-icon{
+      width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;
+      background:rgba(221,43,43,.12);border:1px solid rgba(221,43,43,.18);font-size:1.2rem
+    }
+    .reason h3{margin:0 0 8px;font-size:1.02rem}
+    .reason p{margin:0;color:#c4c4c4;line-height:1.64;font-size:.92rem}
+
+    .plans-wrap{
+      padding:18px;border-radius:32px;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .plans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .plan{padding:22px;border-radius:24px;background:rgba(255,255,255,.03);border:1px solid var(--line);position:relative;overflow:hidden}
+    .plan.popular{background:linear-gradient(180deg, rgba(221,43,43,.18), rgba(255,255,255,.04));transform:translateY(-6px)}
+    .plan-badge{position:absolute;top:14px;right:14px;padding:7px 10px;border-radius:999px;background:#fff;color:#0d0d0d;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .plan small{display:block;color:#bebebe;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;font-weight:900;margin-bottom:14px}
+    .plan strong{display:block;font-family:'Sora',sans-serif;font-size:2rem;letter-spacing:-.05em;margin-bottom:8px}
+    .plan p{margin:0 0 16px;color:#cecece;line-height:1.58;font-size:.92rem}
+    .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .plan li{display:flex;gap:10px;color:#ececec;font-size:.9rem;line-height:1.45}
+    .tick{color:#6ef0aa;font-weight:900}
+
+    .contact-shell{display:grid;grid-template-columns:1fr .9fr;gap:16px}
+    .contact-main,.contact-side{padding:24px;border-radius:28px}
+    .contact-main h3,.contact-side h3{margin:0 0 10px;font-size:1.32rem}
+    .contact-main p,.contact-side p{margin:0;color:#c8c8c8;line-height:1.7}
+    .contact-list{display:grid;gap:12px;margin-top:20px}
+    .contact-item{
+      display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)
+    }
+    .contact-item strong{display:block;font-size:.92rem;margin-bottom:4px}
+    .contact-item span{display:block;color:#c6c6c6;font-size:.9rem;line-height:1.55}
+    .cta-stack{display:grid;gap:12px;margin-top:20px}
+
+    .footer{padding:24px 0 96px;color:#a5a5a5;font-size:.84rem}
+    .footer strong{color:#ededed}
+
+    .floatbar{
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:none;gap:10px;
+      padding:10px;border-radius:18px;background:rgba(10,10,10,.9);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px);box-shadow:var(--shadow)
+    }
+    .floatbar .btn{flex:1;min-height:48px}
+
+    @media (max-width: 980px){
+      .nav{display:none}
+      .hero-grid,.contact-shell,.reason-grid{grid-template-columns:1fr}
+      .quick-grid,.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .offer-mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media (max-width: 720px){
+      .topline-inner{min-height:66px}
+      .cta-row .btn-ghost{display:none}
+      .hero{padding:26px 0 36px}
+      .hero-shell{padding:14px;border-radius:26px}
+      .hero-copy{padding:8px 2px 2px}
+      h1{font-size:clamp(2.2rem,10vw,4rem)}
+      .quick-grid,.plans-grid,.offer-mini{grid-template-columns:1fr}
+      .section{padding:62px 0}
+      .floatbar{display:flex}
+      .proof-strip{gap:8px}
+      .proof-pill{font-size:.84rem;padding:10px 12px}
+      .contact-main,.contact-side,.offer-panel,.quick-card,.reason,.plan{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topline">
+    <div class="container topline-inner">
+      <a class="brand" href="#home">
+        <div class="brand-mark">PR</div>
+        <div class="brand-copy">
+          <strong>Power House Reloaded</strong>
+          <span>New Barrackpore • Strength • Cardio • Unisex</span>
+        </div>
+      </a>
+      <nav class="nav">
+        <a href="#why">Why Us</a>
+        <a href="#plans">Plans</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="https://wa.me/917003659088">WhatsApp</a>
+        <a class="btn btn-primary" href="tel:+917003659088">Call Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-shell">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="badge"><span class="badge-dot"></span> Join the strongest routine in New Barrackpore</div>
+              <h1>Train harder. <span class="muted">Look sharper.</span> Stay consistent.</h1>
+              <p class="lead">
+                A cleaner, more focused gym page built around what actually makes people enquire: strong social proof, simple offers, clear contact, and zero clutter. Power House Reloaded is positioned as an air-conditioned local gym with high energy, trainer support, and an active member base.
+              </p>
+              <div class="proof-strip">
+                <span class="proof-pill">⭐ 4.7 rating</span>
+                <span class="proof-pill">282 ratings</span>
+                <span class="proof-pill">🕡 6:30 AM – 10:00 PM</span>
+                <span class="proof-pill">🔥 600+ active members</span>
+              </div>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="tel:+917003659088">Call 7003659088</a>
+                <a class="btn btn-ghost" href="https://wa.me/917003659088">Book Free Visit</a>
+              </div>
+              <div class="hero-note">Short page. Clear offer. Faster conversion.</div>
+            </div>
+
+            <div class="hero-side">
+              <div class="offer-panel card">
+                <div class="offer-top">
+                  <div>
+                    <div class="offer-tag">Popular joining offer</div>
+                    <div class="offer-price">₹699 <small>/ month</small></div>
+                    <p class="offer-copy">Fast-entry pricing with premium-looking presentation. Great for getting people to enquire before they compare too much.</p>
+                  </div>
+                  <div class="offer-tag">Air-Conditioned</div>
+                </div>
+                <div class="offer-mini">
+                  <div class="mini-card">
+                    <strong>₹2,399</strong>
+                    <span>3 month plan</span>
+                  </div>
+                  <div class="mini-card">
+                    <strong>₹3,499</strong>
+                    <span>6 month plan</span>
+                  </div>
+                  <div class="mini-card">
+                    <strong>₹4,499</strong>
+                    <span>Yearly value plan</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quick-grid">
+                <div class="quick-card card">
+                  <strong>Social proof first</strong>
+                  <p>People trust a gym faster when they see ratings, active members, and a visible local presence upfront.</p>
+                </div>
+                <div class="quick-card card">
+                  <strong>Less text, more action</strong>
+                  <p>This layout cuts decision fatigue and pushes visitors to call, WhatsApp, or visit quickly.</p>
+                </div>
+                <div class="quick-card card">
+                  <strong>Cleaner price anchoring</strong>
+                  <p>The monthly plan grabs attention, while longer plans quietly raise the perceived value.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Why this version converts better</p>
+          <h2>A shorter website that feels stronger.</h2>
+          <p>
+            Instead of stuffing the page with generic paragraphs, this structure focuses on the few things most people care about before joining: whether the gym looks trusted, whether the pricing feels fair, whether it feels active, and how easy it is to contact.
+          </p>
+        </div>
+
+        <div class="reason-grid">
+          <div class="reason card">
+            <div class="reason-icon">⚡</div>
+            <h3>Immediate first impression</h3>
+            <p>Strong headline, rating, hours, and pricing are visible above the fold, so interest forms fast.</p>
+          </div>
+          <div class="reason card">
+            <div class="reason-icon">🏋️</div>
+            <h3>Power-gym identity</h3>
+            <p>Black and red visual language keeps it intense and masculine without looking messy or cheap.</p>
+          </div>
+          <div class="reason card">
+            <div class="reason-icon">📍</div>
+            <h3>Local trust</h3>
+            <p>Address, station-road positioning, and New Barrackpore cues make it feel familiar and real.</p>
+          </div>
+          <div class="reason card">
+            <div class="reason-icon">📞</div>
+            <h3>One clear action</h3>
+            <p>Every section points back to the same outcome: call, WhatsApp, or visit without confusion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Plans</p>
+          <h2>Simple pricing people can understand in seconds.</h2>
+          <p>
+            Clear prices reduce hesitation. The card order is built to make the monthly plan attractive, while still pushing the longer plans as better value.
+          </p>
+        </div>
+
+        <div class="plans-wrap">
+          <div class="plans-grid">
+            <div class="plan">
+              <small>Starter</small>
+              <strong>₹699</strong>
+              <p>Monthly entry offer for someone who wants to start quickly.</p>
+              <ul>
+                <li><span class="tick">✓</span> Budget-friendly first step</li>
+                <li><span class="tick">✓</span> Good for trial joiners</li>
+                <li><span class="tick">✓</span> Joining shown separately</li>
+              </ul>
+            </div>
+
+            <div class="plan">
+              <small>3 Months</small>
+              <strong>₹2,399</strong>
+              <p>Ideal for people who want enough time to see visible progress.</p>
+              <ul>
+                <li><span class="tick">✓</span> Better commitment</li>
+                <li><span class="tick">✓</span> Easier routine building</li>
+                <li><span class="tick">✓</span> Strong middle option</li>
+              </ul>
+            </div>
+
+            <div class="plan popular">
+              <span class="plan-badge">Best Value</span>
+              <small>6 Months</small>
+              <strong>₹3,499</strong>
+              <p>The most psychologically balanced plan: affordable, serious, and higher-value looking.</p>
+              <ul>
+                <li><span class="tick">✓</span> Better value than monthly</li>
+                <li><span class="tick">✓</span> Feels like a real commitment</li>
+                <li><span class="tick">✓</span> Strong conversion plan</li>
+              </ul>
+            </div>
+
+            <div class="plan">
+              <small>Yearly</small>
+              <strong>₹4,499</strong>
+              <p>Big perceived savings for members who already know they want consistency.</p>
+              <ul>
+                <li><span class="tick">✓</span> Highest long-term value</li>
+                <li><span class="tick">✓</span> Best for serious members</li>
+                <li><span class="tick">✓</span> Premium decision anchor</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Visit or enquire</p>
+          <h2>Make the next move easy.</h2>
+          <p>
+            Most demo gym sites fail because they make people scroll too much before acting. This section keeps the essentials clear and immediate.
+          </p>
+        </div>
+
+        <div class="contact-shell">
+          <div class="contact-main card">
+            <h3>Power House Reloaded Gym</h3>
+            <p>Built as a tighter, more professional demo page for a local gym that wants to look established, active, and worth visiting.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>📍</div>
+                <div>
+                  <strong>Address</strong>
+                  <span>New Barrackpore, Station Rd W, Bhattacharya Pada, Chandra Pally, New Barrakpur, Kolkata, West Bengal 700131</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>📞</div>
+                <div>
+                  <strong>Phone</strong>
+                  <span>7003659088</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>⏰</div>
+                <div>
+                  <strong>Hours</strong>
+                  <span>Open daily from 6:30 AM to 10:00 PM</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div>🏆</div>
+                <div>
+                  <strong>Local cues used in this demo</strong>
+                  <span>4.7 rating, 282 ratings, 600+ active members, air-conditioned positioning, and public trainer / offer-based branding.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-side card">
+            <h3>Fast-action CTA stack</h3>
+            <p>These buttons are placed for mobile behavior: fewer choices, faster taps, less drop-off.</p>
+            <div class="cta-stack">
+              <a class="btn btn-primary" href="tel:+917003659088">Call Power House Reloaded</a>
+              <a class="btn btn-ghost" href="https://wa.me/917003659088">WhatsApp Enquiry</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Power+House+Reloaded+Gym+New+Barrackpore">Open Map</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>Demo note:</strong> pricing and positioning shown here are based on publicly visible listing / promo information and should be confirmed with the gym before going live.
+    </div>
+  </footer>
+
+  <div class="floatbar">
+    <a class="btn btn-primary" href="tel:+917003659088">Call</a>
+    <a class="btn btn-ghost" href="https://wa.me/917003659088">WhatsApp</a>
+  </div>
+</body>
+</html>
